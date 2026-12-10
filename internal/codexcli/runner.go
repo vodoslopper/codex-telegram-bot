@@ -152,6 +152,9 @@ func (r *Runner) Run(ctx context.Context, req Request) (*Result, error) {
 	if err := webretrieve.InstallSkill(r.cfg.CodexHome); err != nil {
 		return nil, fmt.Errorf("install web retrieval skill: %w", err)
 	}
+	if err := installMediaSkill(r.cfg.CodexHome); err != nil {
+		return nil, fmt.Errorf("install Telegram media skill: %w", err)
+	}
 	if r.cfg.Sandbox == SandboxWorkspaceWrite {
 		instruction, cleanup, err := webretrieve.StartBridge(ctx, r.cfg.Workspace)
 		if err != nil {

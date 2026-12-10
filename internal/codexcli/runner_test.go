@@ -1,9 +1,11 @@
 package codexcli
 
 import (
+	"bytes"
 	"context"
 	"errors"
 	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -133,6 +135,35 @@ func TestResumeRunsInTheSameDirectory(t *testing.T) {
 // Codex runs shell commands inside the workspace under workspace-write. If the
 // bot token were in its environment, one prompt would be enough to print it into
 // a chat. So the child must not see it at all.
+func TestRunInstallsMediaSkill(t *testing.T) {
+	for _, thread := range []string{"", testThread} {
+		name := "new"
+		if thread != "" {
+			name = "resume"
+		}
+		t.Run(name, func(t *testing.T) {
+			r, _, _ := setup(t, testkit.CodexSpec{
+				Stdout: testkit.Events(testThread, "Ready."),
+			}, nil)
+			if _, err := r.Run(context.Background(), Request{ThreadID: thread, Prompt: "Make a PDF"}); err != nil {
+				t.Fatal(err)
+			}
+			for path, want := range map[string][]byte{
+				"SKILL.md":              mediaSkill,
+				"references/report.tex": reportTemplate,
+			} {
+				got, err := os.ReadFile(filepath.Join(r.cfg.CodexHome, "skills", "telegram-media", path))
+				if err != nil {
+					t.Fatal(err)
+				}
+				if !bytes.Equal(got, want) {
+					t.Errorf("%s differs from the bundled file", path)
+				}
+			}
+		})
+	}
+}
+
 func TestChildEnvironmentIsScrubbed(t *testing.T) {
 	base := append(env(t),
 		"TELEGRAM_BOT_TOKEN=123456:SUPER-SECRET-TOKEN",

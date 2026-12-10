@@ -1,0 +1,23 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath}
+\usepackage{etoolbox}
+\usepackage{needspace}
+\usepackage{fvextra}
+\usepackage{url}
+
+\setmainfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}
+\setlength{\emergencystretch}{2em}
+\pretocmd{\section}{\Needspace{5\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{4\baselineskip}}{}{}
+\DefineVerbatimEnvironment{Code}{Verbatim}{breaklines=true,breakanywhere=true}
+
+\begin{document}
+{\LARGE\bfseries Report title\par}
+\medskip
+
+\section*{Summary}
+Write the report here.
+\end{document}

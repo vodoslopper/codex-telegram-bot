@@ -371,6 +371,15 @@ after delivery. If an upload fails, the bot retries the stored answer while the
 file remains available. Invalid file references are skipped with a note in the
 text answer; they are not retried indefinitely.
 
+The bot installs a bundled
+[media skill](internal/codexcli/skills/telegram-media/SKILL.md) and XeLaTeX
+report template into its dedicated `CODEX_HOME` before each turn. The skill
+guides report layout, image generation, and preview checks before delivery.
+Install XeLaTeX with the template's packages and DejaVu fonts for new reports,
+LibreOffice Writer for DOCX conversion, and Poppler tools for PDF inspection.
+SVG-to-PNG export uses `rsvg-convert` from Debian's `librsvg2-bin`. Illustration
+generation uses Codex's built-in image generator when available to the login.
+
 The model choice is read when each turn starts. It also applies when an existing
 Codex session resumes. Choices are stored per allowed user; topics have separate
 overrides.
